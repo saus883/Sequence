@@ -1,94 +1,210 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>Sequence Game</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="hsl(0, 0%, 10%)">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="mobile-web-app-capable" content="yes">
+    <title>NS Practice</title>
 
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-    <link rel="stylesheet" href="sequence.css?v=8">
-    <script src="layout.js?v=8" defer></script>
-    <script src="sequence.js?v=8" defer></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.8.1/math.js"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Ubuntu+Sans:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap" rel="stylesheet">
+
+    <script>
+      math.config({
+        number: 'BigNumber',
+        precision: 20,
+      });
+    </script>
   </head>
   <body>
-    <!--Mobile Coloring-->
-    <div class="status-bar-anchor"></div>
-    <div class="tab-bar-anchor"></div>
-
-    <!--Home Page-->
-    <div id="home-page" class="page active">
-      <div class="home-top">
-        <h1 class="header">Sequence</h1>
-        <p id="leaderboard-message" class="message">*Entering username means your score will be added to the leaderboard</p>
-        <div class="home-username-and-start">
-          <input id="username" class="home-username" placeholder="Enter Username">
-          <button id="start" class="home-start">
-            Start
+    <div class="sidebar">
+      <button class="sidebar-button" onclick="
+        togglePage('welcome-page');
+        ">Home
+      </button>
+      <button class="sidebar-button" onclick="
+        togglePage('practice-page');
+        ">Practice
+      </button>
+      <button class="sidebar-button" onclick="
+        togglePage('test-page');
+        ">Test
+      </button>
+    </div>
+    <div class="content-container">
+      <!-- #region Broad Container Pages -->
+      <div id="welcome-page" class="page active">
+        <p class="rp-title">NS Practice</p>
+        <p class="website-information">
+          12/25 New Additions:<br>
+          - added the following question types: varied estimation with 3 numbers, 3-digit number cubed, angles of a polygon<br>
+          - added ounces to unit conversions<br>
+          - added a previous question timer<br>
+          <br>
+          11/29 New Additions:<br>
+          - added the following question types: interest, unit conversions, sum of prime numbers, and prime numbers<br>
+          <br>
+          8/25 New Additions:<br>
+          - fixed bug in Practice where problems weren't resetting after being answered<br>
+          - multiplication estimation with 3 numbers<br>
+          - addition of two consecutive squares<br>
+          <br>
+          7/16 New Additions:<br>
+          - new color and styling<br>
+          - combined skills and tricks into practice<br>
+          - search bar in practice<br>
+          - some new stuff in practice<br>
+          - added skip button to test<br>
+        </p>
+      </div>
+      <div id="practice-page" class="page">
+        <input id="search-bar" class="search" type="search" placeholder="Search">
+        <p class="rp-title">Practice</p>
+        <div class="rp-buttons-container">
+          <button class="rp-button" onclick="togglePracticePage('fractionSimplifying', 'Simplifying Fractions')">
+            Simplifying Fractions
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('decimalToFraction', 'Convert Decimal -> Fraction')">
+            Convert Decimal -> Fraction
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('squaresCubes', 'Squares and Cubes')">
+            Squares and Cubes
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('addSubtractNumbers', 'Adding/Subtracting Numbers')">
+            Adding/Subtracting Numbers
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('cubicRootABC', 'Sum of Cubic Roots ([a+b][b+c][c+a])', 'cubicRootABC_explanation')">
+            Sum of Cubic Roots ([a+b][b+c][c+a])
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('doubleIntegralAddSubtract', 'Add/Subtract Double Integral', 'doubleIntegralAddSubtract_explanation')">
+            Add/Subtract Double Integrals
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('determinant3x3', 'Determinant of 3x3 Matrix', 'determinant3x3_explanation')">
+            Determinant of 3x3 Matrix
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('convertingBases', 'Converting Bases')">
+            Converting Bases
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('dividingBases', 'Finding Remainder When Dividing Bases')">
+            Finding Remainder When Dividing Bases
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('den90fraction', 'Fractions with denominators of 99, 999, 90, 990, or 900')">
+            Fractions with denominators of 99, 999, 90, 990, or 900
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('multiplication3x2', '3 by 2 Multiplication')">
+            3 by 2 Multiplication
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('estimateMultiplicationAndDivision', 'Multiplication and Division Estimation')">
+            Multiplication and Division Estimation
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('estimateMultiplication3numbers', 'Multiplication Estimation w/ 3 Numbers')">
+            Multiplication Estimation w/ 3 Numbers
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('variedEstimationWith3Numbers', 'Varied Estimation with 3 Numbers')">
+            Varied Estimation with 3 Numbers
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('addingTwoConsecutiveSquares', 'Adding Two Consecutive Squares')">
+            Adding Two Consecutive Squares
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('interest', 'Interest')">
+            Interest
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('unitConversions', 'Unit Conversions')">
+            Unit Conversions
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('sumOfPrimeNumbers', 'Sum of Prime Numbers')">
+            Sum of Prime Numbers
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('primeNumbers', 'Prime Numbers')">
+            Prime Numbers
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('anglesOfAPolygon', 'Angles of a Polygon')">
+            Angles of a Polygon
+          </button>
+          <button class="rp-button" onclick="togglePracticePage('threeDigitNumberCubed', '3 Digit Number Cubed')">
+            3 Digit Number Cubed
           </button>
         </div>
-        <button id="access-leaderboard" class="home-leaderboard">Leaderboard</button>
       </div>
-      <div class="home-bottom">
-        <div id="slide-num-1" class="slide-num">1</div>
-        <div id="slide-num-2" class="slide-num">1</div>
-        <div id="slide-num-3" class="slide-num">1</div>
-        <div id="slide-num-4" class="slide-num">1</div>
-        <div id="slide-num-5" class="slide-num">1</div>
-        <div id="slide-num-6" class="slide-num">1</div>
-      </div>
-    </div>
-
-    <!--Game Page-->
-    <div id="game-page" class="page">
-      <button id="game-back" class="back">Back</button>
-      <div class="game-row">
-        <div id="answered" class="problems-answered">Problems Answered: 0</div>
-        <div id="countdown" role="timer" class="timer" >1:00</div>
-      </div>
-      <div id="sequence" class="sequence-container">
-        <div id="number1" class="game-number">1</div>
-        <div id="number2" class="game-number">2</div>
-        <div id="number3" class="game-number">3</div>
-        <div id="number4" class="game-number">4</div>
-        <div id="number5" class="game-number">5</div>
-        <div id="number6" class="game-number">?</div>
-      </div>
-      <div id="answers" class="answers-container">
-        <button id="answer1" class="answer">1</button>
-        <button id="answer2" class="answer">2</button>
-        <button id="answer3" class="answer">3</button>
-        <button id="answer4" class="answer">4</button>
-      </div>
-    </div>
-
-    <!--Score Page-->
-    <div id="score-page" class="page">
-      <button id="score-back" class="back">Back</button>
-      <div id="score" class="score-container"></div>
-      <div id="final-answered" class="final-problems-answered"></div>
-      <p id="high-score-message" class="message"></p>
-      <button id="play-again" class="play-again-button">Play Again</button>
-      <button id="score-access-leaderboard" class="score-leaderboard">Leaderboard</button>
-    </div>
-
-    <!--Leaderboard Page-->
-    <div id="leaderboard-page" class="page">
-      <button id="leaderboard-back" class="back">Back</button>
-      <h1 id="leaderboard-header" class="header">Leaderboard</h1>
-      <div id="leaderboard" class="leaderboard-layout">
-        <div id="loading" class="spinner-container">
-          <div class="spinner"></div>
+      <div id="test-page" class="page">
+        <p class="rp-title">Test</p>
+        <div class="rp-buttons-container">
+          <button class="rp-button" onclick="togglePage('test-questions-intro-page')">
+            Custom Test
+          </button>
         </div>
+        
       </div>
+      <!-- #endregion -->
+
+      
+
+      <!-- #region Practice Individual Page-->
+      <div id="practice-individual-page" class="individual-page page">
+        <p id="practice-title" data-question="" class="title"></p>
+        <div id="practice-problem-container" class="problem-container"></div>
+        <input id="practice-input" class="input" placeholder="Enter">
+        <button id="practice-start-button" class="start-button" onclick="
+          swapStartStop('practice-start-button');
+          let practiceName = document.getElementById('practice-title').getAttribute('data-question');
+          practiceMaker(practiceName);
+          ">Start
+        </button>
+        <div id="practice-timer" class="timer">
+          Previous Question: --
+        </div>
+        <p id="question-explanation" class="explanation"></p>
+      </div>
+      <!-- #endregion -->
+      
+      <!-- #region Test Individual Page -->
+      <div id="test-questions-intro-page" class="individual-page page">
+        <p>Custom Test</p>
+        <p>Enter the starting question number:</p>
+        <input id="test-starting-number" class="input" placeholder="Enter">
+        <p>Enter the ending question number:</p>
+        <input id="test-ending-number" class="input" placeholder="Enter">
+        <button class="start-button" onclick="
+          let min = parseInt(document.getElementById('test-starting-number').value);
+          let max = parseInt(document.getElementById('test-ending-number').value);
+          if (isNaN(min) || isNaN(max) || min < 1 || max > functionArray.length || min > max) {
+            alert('Please enter valid question numbers between 1 and ' + functionArray.length);
+            return;
+          }
+          testMakerCustom(min, max);
+          ">Start
+        </button>
+      </div>
+      <div id="test-questions-page" class="individual-page page">
+        <p id="test-title" class="title">Custom Test</p>
+        <div id="test-problem-container" class="problem-container"></div>
+        <input id="test-input" class="input" placeholder="Enter">
+        <div id="test-start-and-skip" class="start-and-skip-container">
+          <button id="test-start-button" class="start-button">
+            Start
+          </button>
+          <button id="test-skip-button" class="skip-button">
+            Skip
+          </button>
+        </div>
+        <button id="test-back" class="back" onclick="
+          if (document.getElementById('test-start-button').textContent === 'Stop') {
+            document.getElementById('test-start-button').click();
+          }
+          togglePage('test-questions-intro-page');
+          ">Back
+        </button>
+      </div>
+      <!-- #endregion -->
     </div>
+
+
+    
+    <script src="layout.js"></script>
+    <script src="helper.js"></script>
+    <script src="practice.js"></script>
+    <script src="test.js"></script>
   </body>
 </html>
